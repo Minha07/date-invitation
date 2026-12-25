@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eeee">
+<title>Одно маленькое приглашение</title>
+<style>
+:root{--ink:#46343d;--muted:#806d76;--rose:#b8758d;--line:#ead6dc;--paper:#fffaf8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 10% 0%,#fff 0,transparent 35%),linear-gradient(145deg,#f8e9e8,#f5edf0 55%,#e9edf0)}
+main{width:min(780px,calc(100% - 26px));margin:28px auto 42px}
+.card{background:rgba(255,250,248,.94);border:1px solid rgba(184,117,141,.22);border-radius:28px;padding:clamp(20px,5vw,44px);box-shadow:0 20px 65px rgba(90,60,75,.12);overflow:hidden}
+.eyebrow{text-align:center;color:var(--rose);letter-spacing:.17em;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{text-align:center;font-size:clamp(36px,8vw,58px);line-height:1.02;font-weight:normal;margin:17px 0 12px}
+.intro{text-align:center;color:var(--muted);line-height:1.65;font-size:18px;max-width:550px;margin:0 auto 30px}
+.heart{color:var(--rose)}
+h2{font-size:21px;font-weight:normal;margin:28px 0 13px}
+.datebox{position:relative}
+input[type=date],input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;background:white;color:var(--ink);font:16px Arial,sans-serif;outline:none}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px #f6e8ed}
+.hint{color:var(--muted);font:13px Arial,sans-serif;margin-top:8px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.option{position:relative;display:block;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.option:hover{transform:translateY(-2px);box-shadow:0 8px 22px #76515a14}
+.option:has(input:checked){border:2px solid var(--rose);background:#fff7f9;box-shadow:0 0 0 3px #f3dfe4}
+.option input{position:absolute;opacity:0}
+.art{height:104px;display:grid;place-items:center;font-size:43px;background:linear-gradient(135deg,#f8e4e8,#f0e9f2)}
+.option:nth-child(2) .art{background:linear-gradient(135deg,#f8e9d9,#f2dfe5)}
+.option:nth-child(3) .art{background:linear-gradient(135deg,#e7e6f4,#f6e5ec)}
+.option:nth-child(4) .art{background:linear-gradient(135deg,#e3edf0,#f6e6e5)}
+.option:nth-child(5) .art{background:linear-gradient(135deg,#f5e9d7,#f3dfe7)}
+.opttext{display:flex;align-items:center;gap:8px;padding:12px 13px;font:14px Arial,sans-serif}
+.check{margin-left:auto;color:var(--rose);font-size:18px;opacity:0}
+.option:has(input:checked) .check{opacity:1}
+button{display:block;width:100%;margin-top:27px;border:0;border-radius:999px;padding:16px 22px;background:linear-gradient(100deg,#b8758d,#d49aaa);color:white;font:16px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 20px #bd7d9140;transition:transform .18s}
+button:hover{transform:translateY(-2px)}button:disabled{opacity:.65;cursor:wait}
+#status{text-align:center;margin-top:15px;color:var(--muted);font:14px Arial,sans-serif;min-height:20px}
+.footer{text-align:center;color:#9a8790;font:12px Arial,sans-serif;margin-top:18px}
+.success{padding:30px 5px;text-align:center;animation:fade .7s ease both}
+.success .big{font-size:58px;animation:pop .7s ease both}
+.success h2{font-size:32px;margin:12px 0}
+.success p{color:var(--muted);font-size:17px;line-height:1.6}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media(max-width:520px){.options{grid-template-columns:1fr 1fr}.art{height:88px}.opttext{font-size:12px;padding:10px}.intro{font-size:16px}}
+</style>
+</head>
+<body>
+<main><section class="card">
+<div class="eyebrow">Калининград · маленькое предложение</div>
+<h1>Может, устроим<br>свидание?</h1>
+<p class="intro">Без строгого сценария и лишнего пафоса. Выберем день, придумаем настроение — а дальше пусть всё получится само собой. <span class="heart">♥</span></p>
+<form id="inviteForm">
+<h2>Когда тебе было бы удобно?</h2>
+<div class="datebox"><input id="date" type="date" required></div>
+<div class="hint">Выбирай любую свободную дату в календаре.</div>
+<h2>Как проведём время?</h2>
+<div class="options">
+<label class="option"><input type="checkbox" name="activity" value="Покататься на коньках"><div class="art">⛸️</div><div class="opttext">Покататься на коньках <span class="check">♥</span></div></label>
+<label class="option"><input type="checkbox" name="activity" value="Сходить куда-нибудь покушать"><div class="art">☕</div><div class="opttext">Сходить куда-нибудь покушать <span class="check">♥</span></div></label>
+<label class="option"><input type="checkbox" name="activity" value="Сходить в кино"><div class="art">🎬</div><div class="opttext">Сходить в кино <span class="check">♥</span></div></label>
+<label class="option"><input type="checkbox" name="activity" value="Покататься на машине"><div class="art">🚗</div><div class="opttext">Покататься на машине <span class="check">♥</span></div></label>
+<label class="option"><input type="checkbox" name="activity" value="Предложу свой вариант"><div class="art">✨</div><div class="opttext">У меня есть идея получше <span class="check">♥</span></div></label>
+</div>
+<h2>А если есть своя идея?</h2>
+<input id="ownIdea" type="text" maxlength="300" placeholder="Например, место, куда давно хотела…">
+<h2>Или маленькие пожелания?</h2>
+<textarea id="note" maxlength="1000" placeholder="Любые мысли, пожелания или условия 🙂"></textarea>
+<button id="submitBtn" type="submit">Отправить мой ответ ♥</button>
+<div id="status" role="status" aria-live="polite"></div>
+</form>
+</section><div class="footer">Составлено с симпатией и надеждой на хороший вечер.</div></main>
+<script>
+const dateInput=document.getElementById("date");
+const now=new Date();dateInput.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById("inviteForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const activities=[...document.querySelectorAll('input[name="activity"]:checked')].map(x=>x.value);
+ const status=document.getElementById("status"),button=document.getElementById("submitBtn");
+ if(!activities.length){status.textContent="Выбери хотя бы один вариант — или отметь свою идею.";return}
+ const ownIdea=document.getElementById("ownIdea").value.trim();
+ if(activities.includes("Предложу свой вариант")&&!ownIdea){status.textContent="Расскажи немного о своей идее 🙂";return}
+ button.disabled=true;status.textContent="Отправляем твоё сообщение…";
+ try{
+  const r=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:dateInput.value,activities,ownIdea,note:document.getElementById("note").value.trim()})});
+  const data=await r.json();if(!r.ok||!data.ok)throw new Error(data.error||"Не получилось отправить ответ.");
+  document.getElementById("inviteForm").innerHTML='<div class="success"><div class="big">💌</div><h2>Кажется, это начало хорошего плана!</h2><p>Твой ответ уже отправлен. Осталось дождаться моего сообщения и выбрать детали. <span class="heart">♥</span></p></div>';
+ }catch(err){status.textContent=err.message||"Ошибка отправки. Попробуй ещё раз.";button.disabled=false}
+});
+</script>
+</body></html>
