@@ -51,7 +51,7 @@ button:hover{transform:translateY(-2px)}button:disabled{opacity:.65;cursor:wait}
 <main><section class="card">
 <div class="eyebrow">Калининград · маленькое предложение</div>
 <h1>Может, устроим<br>свидание?</h1>
-<p class="intro">Без строгого сценария и лишнего пафоса. Выберем день, придумаем настроение — а дальше пусть всё получится само собой. <span class="heart">♥</span></p>
+<p class="intro">Я думаю, это будет замечательно! <span class="heart">♥</span></p>
 <form id="inviteForm">
 <h2>Когда тебе было бы удобно?</h2>
 <div class="datebox"><input id="date" type="date" required></div>
@@ -86,7 +86,7 @@ document.getElementById("inviteForm").addEventListener("submit",async e=>{
  try{
   const r=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({date:dateInput.value,activities,ownIdea,note:document.getElementById("note").value.trim()})});
   const data=await r.json();if(!r.ok||!data.ok)throw new Error(data.error||"Не получилось отправить ответ.");
-  document.getElementById("inviteForm").innerHTML='<div class="success"><div class="big">💌</div><h2>Кажется, это начало хорошего плана!</h2><p>Твой ответ уже отправлен. Осталось дождаться моего сообщения и выбрать детали. <span class="heart">♥</span></p></div>';
+  document.getElementById("inviteForm").innerHTML='<div class="success"><div class="big">💌</div><h2>Ты очаровательна!</h2><p>Твой ответ уже отправлен. Осталось дождаться моего сообщения и выбрать детали. <span class="heart">♥</span></p></div>';
  }catch(err){status.textContent=err.message||"Ошибка отправки. Попробуй ещё раз.";button.disabled=false}
 });
 </script>
